@@ -1,21 +1,39 @@
+.main {
+    --color-de-texto: red;
+}
+
 h1 {
     color: green;
     font-style: italic;
     text-align: center;
 }
 
-h2, h3, h4 {
+h2,
+h3,
+h4 {
     color: red;
 }
 
 p {
     color: blue;
-    font-family: Comic Sans MS, cursive, sans-serif;
+    font-family:
+        Comic Sans MS,
+        cursive,
+        sans-serif;
+}
+
+/* La prioridad de los estilos aplicados a un elemento se determina por la especificidad del selector.
+   En este caso, el ID tiene mayor prioridad que la clase, por lo que los estilos de #parrafo-uno
+   sobrescribirán los de .color-letras si hay conflicto */
+#parrafo-uno {
+    color: purple;
+    font-size: 100px;
 }
 
 .color-letras {
     color: lightcoral;
-    font-size: 20px;
+    font-size: 20px !important;
+    /* Esto asegura que el tamaño de fuente de la clase tenga prioridad sobre otros estilos */
     font-family: Arial, sans-serif;
 }
 
@@ -23,9 +41,9 @@ p {
     width: 200px;
     border-width: 4px;
     border-style: solid;
-    border-color: brown;
+    border-color: black;
     /* border-radius: 10%; */
-    background-color: blueviolet;
+    background-color: var(--color-de-texto);
     /*padding-top: 5px;
     padding-right: 15px;
     padding-bottom: 30px;
@@ -86,12 +104,31 @@ en el HTML */
     color: blue;
 }
 
+/* Hexadecimal code */
+
+/*
+    0-9 A-F
+    Base 16
+    Cada par de dígitos representa un componente de color (Rojo, Verde, Azul) en hexadecimal.
+    # 00   00     00
+      Red  Green  Blue
+*/
+
+li {
+    color: #f0f; /* shorthand hexadecimal for #ff00ff */
+}
+
+td {
+    color: rgb(238, 33, 26);
+}
+
 .tabla-responsive {
     width: 100%;
     border-collapse: collapse;
 }
 
-.tabla-responsive th, .tabla-responsive td {
+.tabla-responsive th,
+.tabla-responsive td {
     border: 1px solid black;
     padding: 8px;
     text-align: left;
