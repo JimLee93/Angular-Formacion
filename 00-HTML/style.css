@@ -1,19 +1,23 @@
 .main {
+    /* Define el color reutilizable para los elementos contenidos en la página. */
     --color-de-texto: red;
 }
 
+/* Presenta el título principal centrado, en verde y con cursiva. */
 h1 {
     color: green;
     font-style: italic;
     text-align: center;
 }
 
+/* Aplica el color rojo a los títulos secundarios. */
 h2,
 h3,
 h4 {
     color: red;
 }
 
+/* Define el color y la tipografía base de los párrafos. */
 p {
     color: blue;
     font-family:
@@ -22,29 +26,35 @@ p {
         sans-serif;
 }
 
-/* La prioridad de los estilos aplicados a un elemento se determina por la especificidad del selector.
-   En este caso, el ID tiene mayor prioridad que la clase, por lo que los estilos de #parrafo-uno
-   sobrescribirán los de .color-letras si hay conflicto */
+/* Destaca el primer párrafo con un tamaño grande; su ID tiene mayor especificidad
+   que la clase .color-letras cuando ambas reglas modifican la misma propiedad. */
 #parrafo-uno {
     color: purple;
     font-size: 100px;
 }
 
+/* Da formato general al texto marcado con esta clase y desplaza su contenido. */
 .color-letras {
     color: lightcoral;
+    /* Fuerza este tamaño frente a reglas de menor prioridad. */
     font-size: 20px !important;
-    /* Esto asegura que el tamaño de fuente de la clase tenga prioridad sobre otros estilos */
     font-family: Arial, sans-serif;
+    /* Permite aplicar un desplazamiento sin sacarlo del flujo del documento. */
+    position: relative;
+    left: 25px;
 }
 
+/* Estiliza la imagen de ejemplo con borde, fondo, espaciado y margen. */
 .imagen-responsive {
     width: 200px;
     border-width: 4px;
     border-style: solid;
     border-color: black;
+    /* Puede activarse para redondear las esquinas de la imagen. */
     /* border-radius: 10%; */
     background-color: var(--color-de-texto);
-    /*padding-top: 5px;
+    /* Alternativa detallada al padding abreviado:
+    padding-top: 5px;
     padding-right: 15px;
     padding-bottom: 30px;
     padding-left: 40px; */
@@ -52,11 +62,13 @@ p {
     margin: 10px 20px;
 }
 
+/* Resalta un bloque con fondo aguamarina y borde visible. */
 .fondo {
     background-color: aquamarine;
     border: 2px solid black;
 }
 
+/* Agrupa los ejemplos de unidades y define su apariencia general. */
 .contenedor-principal {
     color: azure;
     padding: 7px;
@@ -64,6 +76,7 @@ p {
     background-color: darkslategrey;
 }
 
+/* Estilo compartido para cada figura de demostración. */
 .figura {
     background-color: orange;
     width: 180px;
@@ -71,62 +84,73 @@ p {
     margin: 10px;
 }
 
+/* Ejemplo de ancho fijo expresado en píxeles. */
 .px {
     background-color: blue;
     width: 180px;
 }
 
+/* Ejemplo de ancho relativo al viewport. */
 .vw {
     background-color: green;
     width: 20vw;
 }
 
+/* Ejemplo de tamaño relativo a la fuente del elemento. */
 .em {
     background-color: purple;
     width: 15em;
     font-size: 1.2em;
 }
 
+/* Define el fondo general de la página. */
 body {
     background-color: lightgray;
-    /*color: green;*/
+    /* color: green; */
 }
 
+/* Aplica color naranja al texto indicado. */
 .texto-naranjo {
     color: orange;
 }
 
-/* Se aplica la ultima clase en caso de conflicto de colores, estilos, etc., 
-para indicar que la última clase aplicada tiene prioridad sobre 
-las anteriores, la ultima clase aplicada es la que se usa en el archivo CSS no
-en el HTML */
+/* Aplica color azul al texto; al tener la misma especificidad que .texto-naranjo,
+   esta regla prevalece porque aparece después en la hoja de estilos. */
 .texto-azul {
     color: blue;
 }
 
-/* Hexadecimal code */
-
-/*
-    0-9 A-F
-    Base 16
-    Cada par de dígitos representa un componente de color (Rojo, Verde, Azul) en hexadecimal.
-    # 00   00     00
-      Red  Green  Blue
-*/
-
+/* Demuestra el uso de un color hexadecimal abreviado en los elementos de lista. */
 li {
-    color: #f0f; /* shorthand hexadecimal for #ff00ff */
+    color: #f0f; /* Equivale al valor hexadecimal completo #ff00ff. */
 }
 
+/* Demuestra el uso de un color definido con la función rgb(). */
 td {
     color: rgb(238, 33, 26);
 }
 
+/* Oculta visualmente los elementos span, pero conserva el espacio que ocupan. */
+span {
+    /* display: block; */
+    font-size: 20px;
+    /* display: none; */
+    visibility: hidden;
+}
+
+/* Mantiene los elementos de ejemplo en la misma línea y ajusta su tamaño de texto. */
+.inline {
+    display: inline;
+    font-size: 20px;
+}
+
+/* Hace que la tabla ocupe todo el ancho disponible y unifica sus bordes. */
 .tabla-responsive {
     width: 100%;
     border-collapse: collapse;
 }
 
+/* Añade bordes, espaciado y alineación a las celdas de la tabla. */
 .tabla-responsive th,
 .tabla-responsive td {
     border: 1px solid black;
@@ -134,6 +158,7 @@ td {
     text-align: left;
 }
 
+/* Diferencia visualmente la fila de encabezados de la tabla. */
 .tabla-responsive th {
     background-color: lightgray;
 }
